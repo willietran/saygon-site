@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saygon: speak Southern Vietnamese</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Saygon is an iPhone app that teaches you to speak Southern Vietnamese, out loud, from your first word.">
+<meta name="theme-color" content="#ffe4cf">
+<link rel="canonical" href="https://saygon.app/">
+<meta property="og:title" content="Say it like Saigon.">
+<meta property="og:description" content="Learn to speak Southern Vietnamese, out loud, from your first word.">
+<meta property="og:url" content="https://saygon.app/">
+<meta property="og:image" content="https://saygon.app/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="source-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="drawings.js"></script>
+
+<header>
+  <a class="logo" href="#top"><img src="icon.png" alt="" width="40" height="40">Saygon</a>
+  <a class="button small" href="#join">Join the waitlist</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1>Say it like Saigon.</h1>
+    <p class="lead">Learn to speak Southern Vietnamese, out loud, from your first word.</p>
+    <form class="waitlist" method="post" action="https://br-floral-violet-bn6y305q-api.compute.c-10.us-east-2.aws.neon.tech/waitlist">
+      <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="Your email" aria-label="Your email">
+      <input name="topic" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+      <button class="button">Join the waitlist</button>
+      <p role="status">For the iPhone. We email you when it is ready.</p>
+    </form>
+    <div class="stage">
+      <button class="person lan" data-person="lan">
+        <span class="portrait"></span>
+        <span class="bubble"><b lang="vi">Con ăn cơm chưa?</b><small>Have you eaten yet?</small></span>
+      </button>
+      <div class="phone"><video src="video/home.mp4" poster="video/home.webp" muted loop playsinline preload="metadata" aria-label="Recording of the app: a lesson opens, and its three cards move"></video></div>
+      <button class="person vy" data-person="vy">
+        <span class="portrait"></span>
+        <span class="bubble"><b lang="vi">Ai đi chợ với bồ?</b><small>Who’s going to the market with you?</small></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="tones sheet" id="tones">
+    <h2><span lang="vi">Má</span> is mom. <span lang="vi">Ma</span> is a ghost.</h2>
+    <p class="lead">Only the tune of your voice is different. Draw a line, and see which word you said.</p>
+    <div class="words" role="group" aria-label="Words"></div>
+    <div class="board">
+      <span class="high">High voice</span><span class="low">Low voice</span>
+      <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+        <path class="hers"/><path class="guide" pathLength="1"/><path class="yours"/>
+      </svg>
+    </div>
+    <div class="verdict">
+      <span class="portrait" data-face="lan"></span>
+      <p role="status"><b></b><span></span></p>
+    </div>
+  </section>
+
+  <section class="voice">
+    <svg class="river" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-120 300C240 330 420 340 560 240S800 40 1120 60"/></svg>
+    <div class="split">
+      <div>
+        <h2>In the app, you draw it with your voice.</h2>
+        <p class="lead">Say the word. Your line lands on top of Cô Lan’s, and you see what to change.</p>
+      </div>
+      <div class="phone"><video src="video/tone.mp4" poster="video/tone.webp" muted loop playsinline preload="none" aria-label="Recording of the app: the line of a learner who says má gets closer to the line of Cô Lan"></video></div>
+    </div>
+  </section>
+
+  <section class="city">
+    <h2>Same sentence. Six different words.</h2>
+    <p class="sentence" lang="vi" aria-live="polite"></p>
+    <p class="lead">“Mom, Dad, come in and have some pineapple!”</p>
+    <div class="switch" role="radiogroup" aria-label="City">
+      <label><input type="radio" name="city" id="hanoi" value="0">Hanoi</label>
+      <label><input type="radio" name="city" id="saigon" value="1" checked>Saigon</label>
+    </div>
+    <p>Saygon teaches the one from Saigon.</p>
+  </section>
+
+  <section class="lesson">
+    <h2>One lesson, three parts.</h2>
+    <div class="split">
+      <div>
+        <div class="pile"></div>
+        <div class="tabs" role="group" aria-label="Parts of a lesson"></div>
+      </div>
+      <div class="phone"><video id="part" muted loop playsinline preload="none"></video></div>
+    </div>
+  </section>
+
+  <section class="people sheet">
+    <h2>To your aunt, you are “<span lang="vi">con</span>”. To a friend, “<span lang="vi">tui</span>”.</h2>
+    <p class="lead">Vietnamese changes with the person. Choose who is listening.</p>
+    <div class="pair">
+      <button data-listener="0" data-person="lan" aria-pressed="true"><span class="portrait"></span><b>Cô Lan</b><small>Your aunt</small></button>
+      <button data-listener="1" data-person="vy" aria-pressed="false"><span class="portrait"></span><b>Vy</b><small>Your friend</small></button>
+    </div>
+    <dl aria-live="polite"></dl>
+  </section>
+
+  <section class="next">
+    <h2>Your next lesson comes from your last one.</h2>
+    <ol>
+      <li><small>You say it</small><b lang="vi"><mark class="wrong">Em</mark> thích ăn tôm.</b><p>Cô Lan understands you. But an aunt would hear something else.</p></li>
+      <li><small>She helps</small><b lang="vi"><mark>Con</mark> thích ăn tôm.</b><p>You say it again, right away, while it is fresh.</p></li>
+      <li><small>It comes back</small><b>“I like shrimp.”</b><p>In a later lesson you say it from memory. There are no levels, only what you can say.</p></li>
+    </ol>
+  </section>
+
+  <section class="join" id="join">
+    <button class="goose" aria-label="Goose"><svg viewBox="0 0 100 100"><use href="#goose"/><use class="eye" href="#goose-eye"/></svg></button>
+    <h2>Call <span lang="vi">má</span>. Say something new.</h2>
+    <p class="lead">Saygon is in private testing now. Be there when it opens.</p>
+    <form class="waitlist" method="post" action="https://br-floral-violet-bn6y305q-api.compute.c-10.us-east-2.aws.neon.tech/waitlist">
+      <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="Your email" aria-label="Your email">
+      <input name="topic" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+      <button class="button">Join the waitlist</button>
+      <p role="status">We only use your email for news about Saygon.</p>
+    </form>
+  </section>
+
+  <section class="questions">
+    <h2>Questions</h2>
+    <details><summary>I understand my family, but I cannot answer. Is this for me?</summary><p>Yes. Your first conversation with Cô Lan shows what you can already say, and your lessons start there. You can also start from zero.</p></details>
+    <details><summary>Do I have to read or type Vietnamese?</summary><p>No. You listen and you speak. The words are on the screen when they help.</p></details>
+    <details><summary>Are Cô Lan and Vy real?</summary><p>No, they are AI. But their voices sound like Saigon. A native speaker told us so in a blind test.</p></details>
+    <details><summary>What happens to my voice?</summary><p>Google turns it into text. We keep recordings to make the app better, and you can delete them in Settings. We do not sell your data. The <a href="privacy.html">privacy policy</a> has all of it.</p></details>
+    <details><summary>What do I need?</summary><p>An iPhone with iOS 26 or newer, and a place where you can speak out loud.</p></details>
+  </section>
+</main>
+
+<footer>
+  <a class="logo" href="#top"><img src="icon.png" alt="" width="40" height="40">Saygon</a>
+  <p>The recordings show the app with a sample lesson.</p>
+  <p><a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a></p>
+</footer>
+
+<script src="page.js"></script>
+</body>
+</html>
