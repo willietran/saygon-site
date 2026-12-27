@@ -15,10 +15,10 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="source-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?5">
+<link rel="stylesheet" href="style.css?7">
 </head>
 <body>
-<script src="drawings.js?5"></script>
+<script src="drawings.js?7"></script>
 
 <header>
   <a class="logo" href="#top"><img src="icon.png" alt="" width="40" height="40">Saygon</a>
@@ -73,10 +73,17 @@
   </section>
 
   <section class="tones" id="tones">
+    <svg class="river" data-through=".board" data-voice="board" aria-hidden="true"><path pathLength="1"/></svg>
     <h2>Don’t call your mom a ghost.</h2>
-    <p class="lead">“<span lang="vi">Má</span>” means mom. “<span lang="vi">Ma</span>” means ghost. Can you hear the difference?</p>
-    <div class="voice"><svg aria-hidden="true"><path/></svg><span class="portrait" data-face="lan"></span></div>
-    <div class="picks"></div>
+    <p class="lead">“<span lang="vi">Má</span>” means mom. “<span lang="vi">Ma</span>” means ghost. They sound closer than you’d think.</p>
+    <div class="deck"><div class="card">
+      <header><span class="portrait" data-face="lan"></span><p>Cô Lan<small>One word at a time</small></p></header>
+      <b class="word" lang="vi"></b><small class="meaning"></small>
+      <div class="board"><svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="hers"/><path class="yours"/></svg></div>
+      <p class="legend"><span>Cô Lan</span><span>You</span></p>
+      <p class="verdict" role="status"><b></b><span></span></p>
+    </div></div>
+    <div class="words" role="group" aria-label="Words"></div>
   </section>
 
   <section class="city">
@@ -136,6 +143,6 @@
   <p><a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a></p>
 </footer>
 
-<script src="page.js?6"></script>
+<script src="page.js?7"></script>
 </body>
 </html>

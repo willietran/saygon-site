@@ -20,26 +20,26 @@ for (const place of all("[data-person] .portrait, [data-face]")) {
   }, 3600 + Math.random() * 1800);
 }
 
-/** Returns what ends it. */
-function moveMouth(place) {
-  let beat = 0;
-  const mouth = setInterval(() => place.show(syllables[beat++ % syllables.length]), 165);
-  place.classList.add("talking");
-  return () => {
-    clearInterval(mouth);
-    place.classList.remove("talking");
-    place.show("calm");
-  };
-}
-
 let playing;
 function say(sound, place) {
   playing?.pause();
   const audio = (playing = new Audio(`sound/${sound}.mp3?2`));
-  if (place) audio.onended = audio.onpause = moveMouth(place);
-  audio.play().catch(() => audio.onpause?.());
-  return audio;
+  if (!place) {
+    audio.play().catch(() => {});
+    return audio;
+  }
+  let beat = 0;
+  const mouth = setInterval(() => place.show(syllables[beat++ % syllables.length]), 165);
+  place.classList.add("talking");
+  const stop = () => {
+    clearInterval(mouth);
+    place.classList.remove("talking");
+    place.show("calm");
+  };
+  audio.onended = audio.onpause = stop;
+  audio.play().catch(stop);
 }
+
 
 // The goose looks at the pointer.
 addEventListener("pointermove", ({ clientX, clientY }) => {
@@ -112,6 +112,10 @@ function flow(river) {
       const share = Math.max(0, Math.min(1, (step / 39 - start) / (1 - start)));
       return [across(step), low + Math.sin(step * .9) * thick * .09 * (1 - share) - (3 - 2 * share) * share ** 2 * box.height * .62];
     });
+  } else if (river.dataset.voice === "board") {
+    // The visitor draws this part.
+    const [start, end] = [at(target.line[0], 0), at(target.line.at(-1), steps - 1)].map(([x, y]) => [box.left + (x * box.width) / 1000, box.top - top + (y * box.height) / 400]);
+    points = [[-thick, start[1]], start, end, [width + thick, end[1]]];
   } else {
     const melody = calm(voices[river.dataset.voice], isWide ? 8 : 24), most = Math.max(...melody.map(Math.abs));
     const room = (box.height - thick - apart * (lines.length - 1)) / 2;
@@ -126,65 +130,170 @@ function flow(river) {
   lines.forEach((line, index) => line.setAttribute("d", path(points.map(([x, y]) => [x, y + (index - (lines.length - 1) / 2) * apart]))));
 }
 
-// Two words that differ only in the tone. The line follows Cô Lan's voice, and her face is at its tip. The numbers are the
-// pitch of her own recordings, measured by the app's PitchTracker, in semitones above 200 Hz.
+// The card looks like the one in the app, and has its texts. The visitor can follow the line, and hears it at the same
+// time. The gray lines are the pitch of Cô Lan's
+// own recordings, measured by the app's PitchTracker, in semitones above 200 Hz.
 
 const words = [
-  { word: "má", meaning: "mom", sound: "rising", melody: [1.6, 1.5, 1.4, 1.3, 1.3, 1.3, 1.3, 1.2, 1.1, 1, 1, 1.1, 1.2, 1.7, 2, 2.9, 3.5, 4.8, 5.6, 7, 7.6, 8.1, 8.1, 8.1] },
-  { word: "ma", meaning: "ghost", sound: "level", melody: [.9, .6, .5, .3, .4, .4, .4, .3, .3, .3, .4, .5, .7, .8, 1, 1, 1.1, 1.1, 1.1, 1, 1, 1, .9, .8] },
-];
-for (const word of words) word.melody = calm(word.melody, 3);
-const stage = one(".voice"), speaker = one(".portrait", stage);
-speaker.insertAdjacentHTML("beforeend", `<svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><use href="#ghost"/></svg>`);
-one(".picks").innerHTML = words.map(({ word, meaning, sound }) => `<button><svg viewBox="0 0 100 100" aria-hidden="true">${
-  sound === "level" ? `<use href="#ghost"/>` : ["body", "head", "calm"].map((part) => `<use href="#lan-${part}"/>`).join("")
-}</svg><span><b lang="vi">${word}</b>${meaning}</span></button>`).join("");
-const picks = all(".picks button");
-let frame, pause, calmDown, isSeen;
+  ["ma", "ghost", "ghost", "level", "Keep it high and flat.", [.9, .6, .5, .3, .4, .4, .4, .3, .3, .3, .4, .5, .7, .8, 1, 1, 1.1, 1.1, 1.1, 1, 1, 1, .9, .8]],
+  ["má", "mom", "mom", "rising", "Keep it going up.", [1.6, 1.5, 1.4, 1.3, 1.3, 1.3, 1.3, 1.2, 1.1, 1, 1, 1.1, 1.2, 1.7, 2, 2.9, 3.5, 4.8, 5.6, 7, 7.6, 8.1, 8.1, 8.1]],
+  ["mà", "but", "talk", "falling", "Keep it low.", [-1.8, -1.8, -1.8, -1.8, -1.9, -2.1, -2.7, -3, -3.3, -3.5, -3.8, -4.1, -4.5, -4.8, -5.2, -5.5, -5.8, -6, -6.3, -6.5, -6.5, -6.6, -6.6, -6.6]],
+  ["mả", "grave", "grave", "dip", "Keep it going down, then up.", [1.7, 1.7, 2, 2, 2.2, 2.2, 2.2, 2.7, 2.7, 3.2, 3.2, 3.2, 3.7, 3.7, 3.7, 4.1, 4.1, 4.4, 4.4, 4.4, 4.5, 4.5, 4.6, 4.6]],
+  ["mạ", "rice plant", "seedling", "low", "Keep it low.", [-2.4, -2.5, -2.5, -2.7, -2.9, -2.9, -3.3, -3.4, -3.6, -3.6, -3.6, -3.6, -3.6, -3.4, -3.2, -3.2, -2.9, -2.7, -2.5, -2.5, -2.5, -2.4, -2.4, -2.4]],
+].map(([word, meaning, picture, sound, tip, line]) => ({ word, meaning, picture, sound, tip, line }));
 
-/** Draws the first part of the word. The share goes from 0 to 1. */
-function drawVoice(melody, share) {
-  const { clientWidth: width, clientHeight: height } = stage, end = share * 23, whole = Math.floor(end);
-  const at = (high, step) => [width * (.16 + (.68 * step) / 23), height * (.68 - high * .061)];
-  const high = melody[whole] + ((melody[whole + 1] ?? melody[whole]) - melody[whole]) * (end - whole);
-  const points = [[-99, at(melody[0], 0)[1]], ...melody.slice(0, whole + 1).map(at), at(high, end)];
-  const [x, y] = points.at(-1);
-  one("path", stage).setAttribute("d", path(points));
-  speaker.style.translate = `${x}px ${y}px`;
-}
+const card = one(".card"), board = one(".board"), yours = one(".yours"), teacher = one(".card .portrait");
+const steps = 24, reach = 10;
+/** The place of a height on the board, which is 1000 wide and 400 high. */
+const at = (height, step) => [100 + (800 * step) / (steps - 1), 200 - (200 * height) / reach];
+let target, showing;
 
-/** With a sound, the line goes along with it. Without one, the visitor only sees how it goes. */
-function speak(index, audio) {
-  const { melody, sound } = words[index], start = performance.now();
-  cancelAnimationFrame(frame);
-  clearTimeout(pause);
-  calmDown?.();
-  calmDown = audio ? undefined : moveMouth(speaker);
-  picks.forEach((pick, place) => pick.setAttribute("aria-pressed", place === index));
-  speaker.classList.remove("ghosted");
-  (function draw() {
-    const share = isCalm || audio?.ended ? 1 : Math.min(1, audio ? audio.currentTime / audio.duration || 0 : (performance.now() - start) / 1000);
-    drawVoice(melody, share);
-    if (share < 1) return (frame = requestAnimationFrame(draw));
-    calmDown?.();
-    speaker.classList.toggle("ghosted", sound === "level");
-    if (!audio && !isCalm) pause = setTimeout(function next() {
-      if (isSeen) speak(1 - index);
-      else pause = setTimeout(next, 500);
-    }, 2000);
-  })();
-}
-picks.forEach((pick, index) => {
-  pick.onclick = () => {
-    const audio = say(words[index].sound, speaker);
-    // A little slower, so that the eye can follow.
-    audio.playbackRate = .7;
-    speak(index, audio);
+one(".words").innerHTML = words.map(({ word, meaning, picture }) => `<button>
+  <svg viewBox="0 0 100 100" aria-hidden="true">${
+    picture === "mom" ? ["body", "head", "calm"].map((part) => `<use href="#lan-${part}"/>`).join("") : `<use href="#${picture}"/>`
+  }</svg><b lang="vi">${word}</b><small>${meaning}</small></button>`).join("");
+const slots = all(".words button");
+slots.forEach((slot, index) => {
+  slot.onclick = () => {
+    choose(words[index]);
+    say(target.sound, teacher);
   };
 });
-new ResizeObserver(() => drawVoice(words[picks.findIndex((pick) => pick.ariaPressed === "true")]?.melody ?? words[0].melody, 1)).observe(stage);
-new IntersectionObserver(([{ isIntersecting }]) => (isSeen = isIntersecting)).observe(stage);
-speak(0);
+
+function choose(word) {
+  target = word;
+  slots.forEach((slot, index) => slot.setAttribute("aria-pressed", words[index] === word));
+  one(".hers").setAttribute("d", path(word.line.map(at)));
+  one(".card .word").textContent = word.word;
+  one(".card .meaning").textContent = word.meaning;
+  showHow(word.line.map(at));
+  flow(one(".tones .river"));
+}
+
+/** Shows how a try looks in the app, again and again, until the visitor does something. */
+function showHow(points) {
+  showing?.cancel();
+  const end = () => {
+    card.classList.add("right");
+    tell("Good job!", target.tip);
+  };
+  card.classList.remove("right", "wrong");
+  if (isCalm) {
+    drawTo(points);
+    return end();
+  }
+  tell("Copy her tone", "");
+  const start = performance.now();
+  const draw = (now) => {
+    const time = now - start;
+    if (time > 4400) return showHow(points);
+    drawTo(points.slice(0, Math.max(2, Math.ceil(Math.min(time / 1700, 1) * points.length))));
+    if (time > 1700 && !card.matches(".right")) end();
+    frame = requestAnimationFrame(draw);
+  };
+  let frame = requestAnimationFrame(draw);
+  showing = { cancel: () => cancelAnimationFrame(frame) };
+}
+
+function drawTo(points) {
+  yours.setAttribute("d", path(points));
+}
+
+function tell(title, text) {
+  one(".verdict b").textContent = title;
+  one(".verdict span").textContent = text;
+}
+
+// A voice that says "aaa" as high as the line is. Phones allow it only after the first touch has ended.
+
+let hum;
+function makeHum() {
+  const sound = new AudioContext(), voice = new OscillatorNode(sound, { type: "sawtooth" });
+  const loudness = new GainNode(sound, { gain: 0 });
+  for (const [frequency, gain] of [[800, 1], [1250, .5], [2800, .2]])
+    voice.connect(new BiquadFilterNode(sound, { type: "bandpass", frequency, Q: 6 }))
+      .connect(new GainNode(sound, { gain })).connect(loudness);
+  loudness.connect(sound.destination);
+  voice.start();
+  return { sound, voice, loudness };
+}
+function sing(y) {
+  hum ??= makeHum();
+  hum.sound.resume();
+  hum.voice.frequency.setTargetAtTime(200 * 2 ** (((200 - y) * reach) / 200 / 12), hum.sound.currentTime, .02);
+  hum.loudness.gain.setTargetAtTime(.35, hum.sound.currentTime, .03);
+}
+function stopSinging() {
+  hum?.sound.resume();
+  hum?.loudness.gain.setTargetAtTime(0, hum.sound.currentTime, .03);
+}
+
+let points = [];
+const place = ({ clientX, clientY }) => {
+  const { left, top, width, height } = board.getBoundingClientRect();
+  return [(1000 * (clientX - left)) / width, Math.max(0, Math.min(400, (400 * (clientY - top)) / height))];
+};
+board.onpointerdown = (event) => {
+  board.setPointerCapture(event.pointerId);
+  showing?.cancel();
+  playing?.pause();
+  card.classList.remove("right", "wrong");
+  tell("Copy her tone", "");
+  teacher.classList.add("listening");
+  points = [place(event)];
+  drawTo(points);
+  sing(points[0][1]);
+};
+board.onpointermove = (event) => {
+  if (!points.length) return;
+  // Time only goes forward.
+  const next = place(event);
+  if (next[0] > points.at(-1)[0]) points.push(next);
+  drawTo(points);
+  sing(points.at(-1)[1]);
+};
+board.onpointerup = () => {
+  const line = points;
+  stopDrawing();
+  if (line.length < 2 || line.at(-1)[0] - line[0][0] < 150) return choose(target);
+  judge(heights(line));
+};
+board.onpointercancel = () => {
+  stopDrawing();
+  choose(target);
+};
+
+function stopDrawing() {
+  points = [];
+  stopSinging();
+  teacher.classList.remove("listening");
+}
+
+/** The heights of the visitor's line at the same steps as in Cô Lan's lines. */
+function heights(line) {
+  const [start, end] = [line[0][0], line.at(-1)[0]];
+  return Array.from({ length: steps }, (_, step) => {
+    const x = start + ((end - start) * step) / (steps - 1);
+    const next = Math.max(1, line.findIndex((point) => point[0] >= x));
+    const [[x1, y1], [x2, y2]] = [line[next - 1], line[next]];
+    return ((200 - (y1 + ((y2 - y1) * (x - x1)) / (x2 - x1))) * reach) / 200;
+  });
+}
+
+function judge(yours) {
+  const distance = ({ line }) => line.reduce((sum, height, step) => sum + (height - yours[step]) ** 2, 0);
+  const said = words.reduce((best, word) => (distance(word) < distance(best) ? word : best));
+  const isRight = said === target;
+  const slot = slots[words.indexOf(said)];
+  card.classList.add(isRight ? "right" : "wrong");
+  slot.classList.add("found");
+  if (!isCalm) slot.animate([{ scale: 1 }, { scale: 1.16 }, { scale: 1 }], { duration: 420, easing: "ease-out" });
+  tell(isRight ? "Good job!" : `Oops, that’s “${said.word}”`, isRight
+    ? `“${said.word}” means ${said.meaning}. ${words.every((_, index) => slots[index].matches(".found")) ? "That’s all five!" : "Try another one."}`
+    : `It means ${said.meaning}. Try “${target.word}” again.`);
+  say(said.sound, teacher);
+}
+choose(words[1]);
 
 for (const river of all(".river")) new ResizeObserver(() => flow(river)).observe(river.parentElement);
 
