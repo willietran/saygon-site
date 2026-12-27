@@ -98,7 +98,7 @@ function calm(melody, times) {
 
 /** The line goes from one edge of the section to the other, behind a picture and never behind text. */
 function flow(river) {
-  const section = river.parentElement, { clientWidth: width, clientHeight: height } = section;
+  const section = river.parentElement, width = section.clientWidth;
   const lines = all("path", river), isWide = width > 820, top = section.getBoundingClientRect().top;
   const thick = Math.max(48, Math.min(150, width * .095)) * (lines.length > 1 ? .6 : 1), apart = thick * 1.15;
   const box = all(river.dataset.through, section).find((thing) => thing.clientHeight).getBoundingClientRect(), middle = box.top - top + box.height / 2;
@@ -121,8 +121,11 @@ function flow(river) {
     const room = (box.height - thick - apart * (lines.length - 1)) / 2;
     points = melody.map((high, step) => [across(step), middle - (high / most) * Math.min(room, width * .16)]);
   }
-  river.setAttribute("viewBox", `0 0 ${width} ${height}`);
-  river.style.strokeWidth = thick;
+  // The picture is only as high as the line, because the line is drawn while the picture comes into view.
+  const highs = points.map(([, y]) => y), edge = (thick + apart * (lines.length - 1)) / 2;
+  const start = Math.min(...highs) - edge, height = Math.max(...highs) + edge - start;
+  river.setAttribute("viewBox", `0 ${start} ${width} ${height}`);
+  Object.assign(river.style, { top: `${start}px`, height: `${height}px`, strokeWidth: thick });
   // At the end, a second voice goes along with the first one.
   lines.forEach((line, index) => line.setAttribute("d", path(points.map(([x, y]) => [x, y + (index - (lines.length - 1) / 2) * apart]))));
 }
@@ -147,7 +150,7 @@ let target, showing;
 one(".words").innerHTML = words.map(({ word, meaning, picture }) => `<button>
   <svg viewBox="0 0 100 100" aria-hidden="true">${
     picture === "mom" ? ["body", "head", "calm"].map((part) => `<use href="#lan-${part}"/>`).join("") : `<use href="#${picture}"/>`
-  }</svg><b lang="vi">${word}</b><small>${meaning}</small></button>`).join("");
+  }</svg><b lang="vi">${word}</b><small>${meaning.replace(/^a /, "")}</small></button>`).join("");
 const slots = all(".words button");
 slots.forEach((slot, index) => {
   slot.onclick = () => {
