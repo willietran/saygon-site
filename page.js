@@ -134,11 +134,11 @@ function flow(river) {
 // own recordings, measured by the app's PitchTracker, in semitones above 200 Hz.
 
 const words = [
-  ["ma", "a ghost", "ghost", "level", [1.7, 1.5, 1.5, 1.3, 1, 1, .6, .4, .4, .1, -.1, -.1, -.2, -.2, -.4, -.6, -.6, -.8, -1, -1, -1.3, -1.5, -1.5, -1.7]],
+  ["ma", "ghost", "ghost", "level", [1.7, 1.5, 1.5, 1.3, 1, 1, .6, .4, .4, .1, -.1, -.1, -.2, -.2, -.4, -.6, -.6, -.8, -1, -1, -1.3, -1.5, -1.5, -1.7]],
   ["má", "mom", "mom", "rising", [1.6, 1.5, 1.4, 1.3, 1.3, 1.3, 1.3, 1.2, 1.1, 1, 1, 1.1, 1.2, 1.7, 2, 2.9, 3.5, 4.8, 5.6, 7, 7.6, 8.1, 8.1, 8.1]],
   ["mà", "but", "talk", "falling", [-1.8, -1.8, -1.8, -1.8, -1.9, -2.1, -2.7, -3, -3.3, -3.5, -3.8, -4.1, -4.5, -4.8, -5.2, -5.5, -5.8, -6, -6.3, -6.5, -6.5, -6.6, -6.6, -6.6]],
-  ["mả", "a grave", "grave", "dip", [1.7, 1.7, 2, 2, 2.2, 2.2, 2.2, 2.7, 2.7, 3.2, 3.2, 3.2, 3.7, 3.7, 3.7, 4.1, 4.1, 4.4, 4.4, 4.4, 4.5, 4.5, 4.6, 4.6]],
-  ["mạ", "a rice plant", "seedling", "low", [-2.4, -2.5, -2.5, -2.7, -2.9, -2.9, -3.3, -3.4, -3.6, -3.6, -3.6, -3.6, -3.6, -3.4, -3.2, -3.2, -2.9, -2.7, -2.5, -2.5, -2.5, -2.4, -2.4, -2.4]],
+  ["mả", "grave", "grave", "dip", [1.7, 1.7, 2, 2, 2.2, 2.2, 2.2, 2.7, 2.7, 3.2, 3.2, 3.2, 3.7, 3.7, 3.7, 4.1, 4.1, 4.4, 4.4, 4.4, 4.5, 4.5, 4.6, 4.6]],
+  ["mạ", "rice plant", "seedling", "low", [-2.4, -2.5, -2.5, -2.7, -2.9, -2.9, -3.3, -3.4, -3.6, -3.6, -3.6, -3.6, -3.6, -3.4, -3.2, -3.2, -2.9, -2.7, -2.5, -2.5, -2.5, -2.4, -2.4, -2.4]],
 ].map(([word, meaning, picture, sound, line]) => ({ word, meaning, picture, sound, line }));
 
 const board = one(".board"), pencil = one(".pencil"), yours = one(".yours"), teacher = one(".verdict .portrait");
@@ -150,7 +150,7 @@ let target, showing;
 one(".words").innerHTML = words.map(({ word, meaning, picture }) => `<button>
   <svg viewBox="0 0 100 100" aria-hidden="true">${
     picture === "mom" ? ["body", "head", "calm"].map((part) => `<use href="#lan-${part}"/>`).join("") : `<use href="#${picture}"/>`
-  }</svg><b lang="vi">${word}</b><small>${meaning.replace(/^a /, "")}</small></button>`).join("");
+  }</svg><b lang="vi">${word}</b><small>${meaning}</small></button>`).join("");
 const slots = all(".words button");
 slots.forEach((slot, index) => {
   slot.onclick = () => {
@@ -278,8 +278,8 @@ function judge(yours) {
   board.classList.add(isRight ? "right" : "wrong");
   slot.classList.add("found");
   if (!isCalm) slot.animate([{ scale: 1 }, { scale: 1.16 }, { scale: 1 }], { duration: 420, easing: "ease-out" });
-  tell(isRight ? "Good job!" : `Oops, that is “${said.word}”`, isRight
-    ? `“${said.word}” means ${said.meaning}. ${words.every((_, index) => slots[index].matches(".found")) ? "You found all five." : "Now draw another one."}`
+  tell(isRight ? "Good job!" : `Oops, that’s “${said.word}”`, isRight
+    ? `“${said.word}” means ${said.meaning}. ${words.every((_, index) => slots[index].matches(".found")) ? "That’s all five!" : "Try another one."}`
     : `It means ${said.meaning}. Try “${target.word}” again.`);
   say(said.sound, teacher);
 }
@@ -301,9 +301,9 @@ show(+one("[name=city]:checked").value);
 // The pile of cards
 
 const parts = [
-  ["Fundamentals", "You say new words from memory", "numbers", "tone", "peach"],
-  ["Conversation", "She asks, and you answer out loud", "meal", "conversation", "pink"],
-  ["Story", "She tells it, and you tell it back", "story", "story", "lilac"],
+  ["Fundamentals", "Say new words out loud until they stick", "numbers", "tone", "peach"],
+  ["Conversation", "Chat with Cô Lan or your friend Vy", "meal", "conversation", "pink"],
+  ["Story", "Hear a story, then tell it back", "story", "story", "lilac"],
 ];
 const pile = one(".pile"), video = one("#part");
 let front = 0;
@@ -395,9 +395,9 @@ for (const form of all(".waitlist")) {
     button.disabled = true;
     note.textContent = "One moment…";
     const reply = await fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)) })
-      .then((reply) => reply.json(), () => ({ error: "That did not work. Try again." }));
+      .then((reply) => reply.json(), () => ({ error: "That didn’t work. Try again." }));
     button.disabled = false;
-    note.textContent = reply.error ?? "You are on the list. We will write to you.";
+    note.textContent = reply.error ?? "You’re on the list! We’ll email you when the iPhone app is ready.";
     if (!reply.error) form.classList.add("joined");
   };
 }

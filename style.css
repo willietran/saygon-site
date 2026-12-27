@@ -17,7 +17,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adju
 body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; overflow-x: clip; }
 h1, h2, b, .sentence { font-family: var(--serif); font-weight: 600; }
 h1, h2 { margin: 0; line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
-h1 { font-size: clamp(42px, 5.9vw, 92px); }
+h1 { font-size: clamp(42px, 6.8vw, 108px); }
 h2 { font-size: clamp(38px, 5.6vw, 76px); }
 p { margin: 0; }
 small { font-size: 16px; color: var(--quiet); }
@@ -36,6 +36,7 @@ section { position: relative; isolation: isolate; overflow-x: clip; padding: cla
 .button:active { scale: .97; }
 .waitlist { display: grid; grid-template-columns: 1fr auto; gap: 12px; width: 100%; max-width: 480px; }
 .waitlist input { width: 100%; padding: 16px 26px; border: 1.5px solid #e2dbe0; border-radius: 99px; background: #fff; color: inherit; font: inherit; }
+.waitlist p:empty { display: none; }
 .waitlist p { grid-column: 1 / -1; font-size: 16px; color: var(--quiet); }
 .joined input, .joined button { display: none; }
 .joined p { font: 600 24px var(--serif); color: var(--good); }
@@ -198,7 +199,7 @@ footer .logo { color: var(--ink); }
 @media (max-width: 820px) {
   .split, .hero .split { grid-template-columns: 1fr; }
   .hero .split > div:first-child { text-align: center; justify-items: center; }
-  h1 { font-size: clamp(36px, 10.6vw, 76px); }
+  h1 { font-size: clamp(40px, 13vw, 88px); }
   .stage .sticker { left: -28px; }
   .waitlist { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr; margin: 0; }
