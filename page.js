@@ -99,7 +99,7 @@ function calm(melody, times) {
 /** The line goes from one edge of the section to the other, behind a picture and never behind text. */
 function flow(river) {
   const section = river.parentElement, width = section.clientWidth;
-  const lines = all("path", river), isWide = width > 820, top = section.getBoundingClientRect().top;
+  const lines = all("path", river), isWide = width > 900, top = section.getBoundingClientRect().top;
   const thick = Math.max(48, Math.min(150, width * .095)) * (lines.length > 1 ? .6 : 1), apart = thick * 1.15;
   const box = all(river.dataset.through, section).find((thing) => thing.clientHeight).getBoundingClientRect(), middle = box.top - top + box.height / 2;
   const across = (step) => -thick + ((width + 2 * thick) * step) / 39;
