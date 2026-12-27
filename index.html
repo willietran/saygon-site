@@ -15,10 +15,10 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="source-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?4">
+<link rel="stylesheet" href="style.css?5">
 </head>
 <body>
-<script src="drawings.js?2"></script>
+<script src="drawings.js?5"></script>
 
 <header>
   <a class="logo" href="#top"><img src="icon.png" alt="" width="40" height="40">Saygon</a>
@@ -73,21 +73,10 @@
   </section>
 
   <section class="tones" id="tones">
-    <svg class="river" data-through=".board" data-voice="board" aria-hidden="true"><path pathLength="1"/></svg>
     <h2>Don’t call your mom a ghost.</h2>
-    <p class="lead">“<span lang="vi">Má</span>” means mom. “<span lang="vi">Ma</span>” means ghost. They sound closer than you’d think.</p>
-    <div class="play">
-      <div class="verdict">
-        <span class="portrait" data-face="lan"></span>
-        <p role="status"><b></b><span></span></p>
-      </div>
-      <div class="board">
-        <span class="high">voice goes up</span><span class="low">voice goes down</span>
-        <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="hers"/><path class="yours"/></svg>
-        <svg class="pencil" viewBox="0 0 100 100" aria-hidden="true"><use href="#pencil"/></svg>
-      </div>
-      <div class="words" role="group" aria-label="Words"></div>
-    </div>
+    <p class="lead">“<span lang="vi">Má</span>” means mom. “<span lang="vi">Ma</span>” means ghost. Can you hear the difference?</p>
+    <div class="voice"><svg aria-hidden="true"><path/></svg><span class="portrait" data-face="lan"></span></div>
+    <div class="picks"></div>
   </section>
 
   <section class="city">
@@ -147,6 +136,6 @@
   <p><a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a></p>
 </footer>
 
-<script src="page.js?4"></script>
+<script src="page.js?5"></script>
 </body>
 </html>

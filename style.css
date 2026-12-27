@@ -96,7 +96,7 @@ header { position: absolute; inset: 0 0 auto; z-index: 2; }
 .line span { font-size: 16px; color: var(--quiet); }
 .mine { justify-self: end; background: var(--ink); color: #fff; border-radius: 26px; border-bottom-right-radius: 8px; }
 .mine small, .mine span { color: #ffffffb8; }
-.line::after { content: ""; position: absolute; right: -10px; top: -10px; width: 34px; height: 34px; border-radius: 50%;
+.line::after, .picks button::after { content: ""; position: absolute; right: -10px; top: -10px; width: 34px; height: 34px; border-radius: 50%;
   background: var(--violet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 10v4h3l5 4V6l-5 4z' fill='white' stroke-linejoin='round'/%3E%3Cpath d='M16 9q2 3 0 6M18.500 6.500q4 5.500 0 11'/%3E%3C/svg%3E") center / 21px no-repeat; }
 
 /* Moments with the family */
@@ -107,36 +107,23 @@ header { position: absolute; inset: 0 0 auto; z-index: 2; }
 .cards article > svg { width: 132px; justify-self: center; }
 h3 { margin: 0 0 6px; font: 600 28px/1.2 var(--serif); }
 
-/* The board */
-.tones { padding-inline: max(12px, 4vw); }
-.play { width: 100%; max-width: 1080px; margin-top: 12px; padding: clamp(16px, 2.4vw, 32px); display: grid; gap: 20px; border-radius: clamp(32px, 4vw, 52px); background: #fff; box-shadow: var(--shadow); }
-.verdict { display: flex; align-items: center; justify-content: center; gap: 18px; text-align: left; min-height: 92px; }
-.verdict .portrait { width: 92px; flex: none; }
-.verdict p { display: grid; gap: 2px; }
-.verdict b { font-size: clamp(26px, 3vw, 38px); line-height: 1.15; }
-.verdict span { color: var(--quiet); }
-.board { position: relative; height: clamp(240px, 28vw, 340px); border-radius: 32px; background: var(--ground) radial-gradient(#1c182016 1.5px, transparent 2px) center / 26px 26px; cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.board > svg:first-of-type { position: absolute; inset: 0; width: 100%; height: 100%; }
-.board span { position: absolute; left: 24px; font-size: 15px; color: var(--quiet); }
-.board .high { top: 16px; }
-.board .high::before { content: "↑ "; }
-.board .low { bottom: 16px; }
-.board .low::before { content: "↓ "; }
-.board path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.hers { stroke: #dcd4da; stroke-width: 30; transition: d .4s; }
-.yours { stroke: var(--orange); stroke-width: 9; }
-.showing .yours { stroke: var(--violet); }
-.right .yours { stroke: var(--good); }
-.wrong .yours { stroke: var(--red); }
-.pencil { position: absolute; left: -8px; top: -87px; width: 96px; pointer-events: none; }
-.right .pencil, .wrong .pencil { opacity: 0; }
-.words { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-.words button { display: grid; justify-items: center; padding: 14px 4px; border-radius: 28px; background: var(--ground); transition: background .2s; }
-.words svg { width: min(84px, 100%); border-radius: 50%; background: var(--drawing); overflow: hidden; margin-bottom: 6px; }
-.words b { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15; }
-.words small { line-height: 1.2; }
-.words [aria-pressed=true] { background: #f3eaf9; box-shadow: inset 0 0 0 3px var(--violet); }
-.words .found b { color: var(--good); }
+/* Two words that differ only in the tone */
+.tones { gap: 20px; padding: clamp(72px, 7vw, 110px) 0; }
+.tones h2, .tones .lead { padding-inline: 20px; }
+.voice { position: relative; width: 100%; height: clamp(240px, 25vw, 370px); }
+.voice > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.voice path { fill: none; stroke: #ffcfa8; stroke-width: clamp(48px, 9.5vw, 150px); stroke-linecap: round; stroke-linejoin: round; }
+.voice .portrait { position: absolute; left: 0; top: 0; width: clamp(96px, 13vw, 190px); margin: calc(clamp(96px, 13vw, 190px) / -2); box-shadow: 0 0 0 6px #fff, var(--shadow); }
+.ghost { position: absolute; inset: 0; background: var(--drawing); scale: 0; transition: scale .35s cubic-bezier(.2, 1.6, .4, 1); }
+.ghosted .ghost { scale: 1; }
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: calc(100% - 40px); max-width: 580px; }
+.picks button { position: relative; display: flex; align-items: center; gap: 18px; padding: 16px 22px 16px 16px; border-radius: 36px; background: #fff; box-shadow: var(--shadow); color: var(--quiet); text-align: left; transition: scale .2s; }
+.picks button:hover { scale: 1.03; }
+.picks button:active { scale: .97; }
+.picks [aria-pressed=true] { outline: 3px solid var(--violet); }
+.picks svg { width: 88px; flex: none; border-radius: 50%; background: var(--drawing); overflow: hidden; }
+.picks span { display: grid; }
+.picks b { font-size: clamp(34px, 4vw, 48px); line-height: 1.1; color: var(--ink); }
 
 /* Two cities */
 .city { background: var(--coral); padding-bottom: 0; }
@@ -204,12 +191,8 @@ footer .logo { color: var(--ink); }
   .waitlist { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr; margin: 0; }
   .moments .space { display: block; }
-  .pencil { left: -6px; top: -65px; width: 72px; }
-  .words { gap: 6px; }
-  .words button { padding: 10px 2px; border-radius: 20px; }
-  .words small { font-size: 13px; }
-  .verdict .portrait { width: 72px; }
-  .hers { stroke-width: 24; }
+  .picks button { gap: 12px; padding: 12px; border-radius: 28px; }
+  .picks svg { width: 60px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
