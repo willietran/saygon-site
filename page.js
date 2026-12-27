@@ -35,7 +35,7 @@ function moveMouth(place) {
 let playing;
 function say(sound, place) {
   playing?.pause();
-  const audio = (playing = new Audio(`sound/${sound}.mp3`));
+  const audio = (playing = new Audio(`sound/${sound}.mp3?2`));
   if (place) audio.onended = audio.onpause = moveMouth(place);
   audio.play().catch(() => audio.onpause?.());
   return audio;
@@ -131,7 +131,7 @@ function flow(river) {
 
 const words = [
   { word: "má", meaning: "mom", sound: "rising", melody: [1.6, 1.5, 1.4, 1.3, 1.3, 1.3, 1.3, 1.2, 1.1, 1, 1, 1.1, 1.2, 1.7, 2, 2.9, 3.5, 4.8, 5.6, 7, 7.6, 8.1, 8.1, 8.1] },
-  { word: "ma", meaning: "ghost", sound: "level", melody: [1.7, 1.5, 1.5, 1.3, 1, 1, .6, .4, .4, .1, -.1, -.1, -.2, -.2, -.4, -.6, -.6, -.8, -1, -1, -1.3, -1.5, -1.5, -1.7] },
+  { word: "ma", meaning: "ghost", sound: "level", melody: [.9, .6, .5, .3, .4, .4, .4, .3, .3, .3, .4, .5, .7, .8, 1, 1, 1.1, 1.1, 1.1, 1, 1, 1, .9, .8] },
 ];
 for (const word of words) word.melody = calm(word.melody, 3);
 const stage = one(".voice"), speaker = one(".portrait", stage);
